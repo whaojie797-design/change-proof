@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="change-proof demo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 26px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #f8fafc; }
+      .sub   { font: 400 14px ui-sans-serif, system-ui, sans-serif; fill: #94a3b8; }
+      .lbl   { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e2e8f0; }
+      .val   { font: 400 12px ui-monospace, Menlo, monospace; fill: #cbd5e1; }
+      .tag   { font: 600 11px ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .note  { font: 400 12px ui-sans-serif, system-ui, sans-serif; fill: #fbbf24; }
+      @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes slide  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes blink  { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      .step  { opacity: 0; animation: slide .6s ease-out forwards; }
+      .s1 { animation-delay: .2s; }
+      .s2 { animation-delay: .9s; }
+      .s3 { animation-delay: 1.6s; }
+      .s4 { animation-delay: 2.3s; }
+      .s5 { animation-delay: 3.0s; }
+      .cursor { animation: blink 1s steps(2,start) infinite; }
+      .banner { opacity: 0; animation: fadein .8s ease-out 3.4s forwards; }
+    </style>
+  </defs>
+
+  <rect width="800" height="480" rx="16" fill="url(#bg)"/>
+
+  <!-- header -->
+  <text x="40" y="56" class="title">change-proof</text>
+  <text x="40" y="80" class="sub">把一次改动变成可审计的变更证据包 · demo placeholder (replace with a 30s GIF)</text>
+  <rect x="40" y="96" width="120" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- terminal window -->
+  <rect x="40" y="120" width="470" height="320" rx="10" fill="#020617" stroke="#1e293b"/>
+  <circle cx="60" cy="140" r="5" fill="#ef4444"/>
+  <circle cx="78" cy="140" r="5" fill="#f59e0b"/>
+  <circle cx="96" cy="140" r="5" fill="#22c55e"/>
+  <text x="240" y="144" class="lbl" text-anchor="middle" fill="#64748b">$ change-proof scan</text>
+
+  <!-- steps -->
+  <g class="step s1">
+    <text x="60" y="180" class="lbl">1. 变更范围识别</text>
+    <text x="60" y="198" class="val">+ src/api/user.ts  + 2 routes, 1 model, 1 env var</text>
+  </g>
+  <g class="step s2">
+    <text x="60" y="228" class="lbl">2. 风险分类</text>
+    <text x="60" y="246" class="val">兼容性:低  安全:高(鉴权)  迁移:需要  回滚:可</text>
+  </g>
+  <g class="step s3">
+    <text x="60" y="276" class="lbl">3. 验证计划</text>
+    <text x="60" y="294" class="val">已有: tests/user.test.ts [未执行]  需补: 越权用例</text>
+  </g>
+  <g class="step s4">
+    <text x="60" y="324" class="lbl">4. 证据收集</text>
+    <text x="60" y="342" class="val">$ pnpm test -- user  → 8 passed, 1 failed (越权)</text>
+  </g>
+  <g class="step s5">
+    <text x="60" y="372" class="lbl">5. 输出 CHANGE_PROOF.md ✓</text>
+    <text x="60" y="410" class="cursor val">▋</text>
+  </g>
+
+  <!-- right panel: proof card -->
+  <g class="banner">
+    <rect x="530" y="120" width="230" height="320" rx="10" fill="#0b1220" stroke="#1e293b"/>
+    <rect x="530" y="120" width="230" height="36" rx="10" fill="#0f172a"/>
+    <rect x="530" y="146" width="230" height="10" fill="#0f172a"/>
+    <text x="548" y="143" class="lbl">CHANGE_PROOF.md</text>
+
+    <rect x="548" y="172" width="80" height="22" rx="11" fill="#f59e0b"/>
+    <text x="588" y="187" class="tag" text-anchor="middle">总体风险:中</text>
+
+    <text x="548" y="216" class="lbl">验证矩阵</text>
+    <text x="548" y="234" class="val">通过 8  失败 1  未执行 3</text>
+
+    <text x="548" y="266" class="lbl">回滚方案</text>
+    <text x="548" y="284" class="val">git revert + 回填字段</text>
+
+    <text x="548" y="316" class="lbl">人工复核项</text>
+    <text x="548" y="334" class="val">□ 鉴权逻辑</text>
+    <text x="548" y="352" class="val">□ 迁移脚本</text>
+    <text x="548" y="370" class="val">□ 监控告警</text>
+
+    <rect x="548" y="392" width="194" height="30" rx="6" fill="#052e16" stroke="#166534"/>
+    <text x="548" y="411" class="val" fill="#bbf7d0">▶ 证据包已生成</text>
+  </g>
+
+  <text x="40" y="462" class="note">⓵ 这是动画占位 SVG，请替换为真实 30 秒 GIF 后再发布。</text>
+</svg>
